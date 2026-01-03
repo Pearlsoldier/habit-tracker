@@ -205,3 +205,13 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
+
+
+# Dockerプロジェクト用に追加:
+# Docker
+*.log
+
+# Database
+postgres_data/
+*.db
+*.sqlite

@@ -1,0 +1,79 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+}
+
+.goal-form, .task-form {
+    background-color: #f9f9f9;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+}
+
+.goal-form form, .task-form form {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.goal-form input, .task-form input {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    flex: 1;
+    min-width: 150px;
+}
+
+.goal-form button, .task-form button {
+    padding: 8px 15px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.goal-form button:hover, .task-form button:hover {
+    background-color: #45a049;
+}
+
+.goal {
+    background-color: #f0f0f0;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+}
+
+.calendar {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.day {
+    border: 1px solid #ccc;
+    padding: 10px;
+    min-height: 80px;
+    background-color: white;
+}
+
+.day-number {
+    font-weight: bold;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.task {
+    padding: 5px;
+    margin-top: 5px;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.task.completed {
+    background-color: #4CAF50;
+    color: white;
+}

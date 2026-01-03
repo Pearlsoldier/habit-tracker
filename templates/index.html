@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Habit Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Habit Tracker - 2025年1月</h1>
+    
+    <!-- 月の目標入力フォーム -->
+    <div class="goal-form">
+        <h2>月の目標を設定</h2>
+        <form method="POST" action="/add_goal">
+            <input type="date" name="year_month" value="2025-01-01" required>
+            <input type="text" name="goal_text" placeholder="今月の目標" required>
+            <button type="submit">目標を追加</button>
+        </form>
+    </div>
+    
+    {% if goal %}
+        <div class="goal">
+            <h2>今月の目標</h2>
+            <p>{{ goal.goal_text }}</p>
+        </div>
+        
+        <!-- タスク追加フォーム -->
+        <div class="task-form">
+            <h2>タスクを追加</h2>
+            <form method="POST" action="/add_task">
+                <input type="hidden" name="monthly_goal_id" value="{{ goal.id }}">
+                <input type="number" name="day" min="1" max="31" placeholder="日" required>
+                <input type="text" name="task_text" placeholder="タスク内容" required>
+                <button type="submit">タスクを追加</button>
+            </form>
+        </div>
+        
+        <div class="calendar">
+            <h2>カレンダー</h2>
+            {% for day in range(1, 32) %}
+                <div class="day" id="day-{{ day }}" data-day="{{ day }}">
+                    <span class="day-number">{{ day }}</span>
+                    {% for task in tasks %}
+                        {% if task.day == day %}
+                            <div class="task {% if task.is_completed %}completed{% endif %}" 
+                                 onclick="toggleTask({{ task.id }}, this)">
+                                {{ task.task_text or 'タスクなし' }}
+                            </div>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>月の目標がまだ設定されていません。上のフォームから設定してください。</p>
+    {% endif %}
+    
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
